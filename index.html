@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MM ENTERPRISE | Premium Sports Equipment &amp; Gear</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --accent: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand span {
+      background: var(--primary);
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    nav a:hover { color: var(--primary); }
+
+    .cart-btn {
+      background: var(--text);
+      color: #fff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 72px 20px;
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .hero-card h3 { margin-bottom: 10px; font-size: 1.1rem; }
+    .hero-card ul { list-style: none; color: #e2e8f0; font-size: 0.92rem; }
+    .hero-card li { margin-bottom: 8px; }
+
+    /* Sections */
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 56px 20px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .section-head h2 { font-size: 1.75rem; }
+    .section-head p { color: var(--muted); }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .product {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .product:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .product-img {
+      height: 170px;
+      background: #eff6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.4rem;
+    }
+
+    .product-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .cat-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .product-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .product-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .product-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .add-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .add-btn:hover { background: var(--primary-dark); }
+
+    /* About & Contact */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .info-box h3 { margin-bottom: 10px; }
+    .info-box p { color: var(--muted); font-size: 0.94rem; margin-bottom: 10px; }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 40px 20px;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    footer h4 { color: #fff; margin-bottom: 10px; }
+    footer p, footer a { color: #94a3b8; font-size: 0.88rem; text-decoration: none; display: block; margin-bottom: 6px; }
+
+    .copy {
+      max-width: 1180px;
+      margin: 28px auto 0;
+      padding-top: 18px;
+      border-top: 1px solid #1e293b;
+      font-size: 0.84rem;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Cart Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 440px;
+      padding: 24px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero-inner, .two-col { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2rem; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand"><span>MM</span> MM ENTERPRISE</a>
+      <nav>
+        <a href="#products">Products</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+        <a href="#policies">Policies</a>
+      </nav>
+      <button class="cart-btn" id="openCartBtn">Cart (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Quality Sports Equipment for Every Athlete</h1>
+        <p>
+          <strong>MM ENTERPRISE</strong> is your trusted supplier for cricket, football, badminton,
+          fitness, and team sportswear across India.
+        </p>
+        <a href="#products" class="btn-primary">Browse Sports Gear</a>
+      </div>
+      <div class="hero-card">
+        <h3>Why Choose MM ENTERPRISE?</h3>
+        <ul>
+          <li>✓ Genuine &amp; durable sports equipment</li>
+          <li>✓ Pan-India shipping &amp; bulk team orders</li>
+          <li>✓ 100% secure HTTPS checkout</li>
+          <li>✓ Dedicated customer support</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="products">
+    <div class="section-head">
+      <div>
+        <h2>Our Products</h2>
+        <p>Explore our curated catalog of sports equipment &amp; accessories</p>
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" data-cat="all">All</button>
+        <button class="filter-btn" data-cat="Cricket">Cricket</button>
+        <button class="filter-btn" data-cat="Football">Football</button>
+        <button class="filter-btn" data-cat="Badminton">Badminton</button>
+        <button class="filter-btn" data-cat="Fitness">Fitness</button>
+      </div>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="two-col">
+      <div class="info-box">
+        <h3>About MM ENTERPRISE</h3>
+        <p>
+          <strong>MM ENTERPRISE</strong> is a registered sports equipment and athletic gear
+          business dedicated to delivering high-performance gear for schools, clubs, academies,
+          and individual players.
+        </p>
+        <p>
+          From match-grade cricket bats and FIFA-size footballs to badminton racquets and gym
+          essentials, every product is quality-checked before dispatch.
+        </p>
+      </div>
+      <div class="info-box" id="contact">
+        <h3>Contact &amp; Business Details</h3>
+        <p><strong>Registered Business Name:</strong> MM ENTERPRISE</p>
+        <p><strong>Category:</strong> Sports Equipment &amp; Athletic Goods</p>
+        <p><strong>Email:</strong> support@mmenterprise.in</p>
+        <p><strong>Phone:</strong> +91 98765 43210</p>
+        <p><strong>Hours:</strong> Mon – Sat, 10:00 AM – 7:00 PM IST</p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="policies">
+    <div class="footer-inner">
+      <div>
+        <h4>MM ENTERPRISE</h4>
+        <p>Registered Sports Equipment &amp; Gear Supplier.</p>
+        <p>Secure HTTPS-enabled storefront.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#products">Products Catalog</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact Support</a>
+      </div>
+      <div>
+        <h4>Policies</h4>
+        <a href="#policies">Privacy Policy</a>
+        <a href="#policies">Terms &amp; Conditions</a>
+        <a href="#policies">Shipping &amp; Refund Policy</a>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 MM ENTERPRISE. All rights reserved.</span>
+      <span>🔒 Secured with HTTPS</span>
+    </div>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div class="modal-bg" id="cartModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Your Cart</h3>
+        <button class="filter-btn" id="closeCartBtn">✕</button>
+      </div>
+      <div id="cartItems"></div>
+      <div style="margin-top: 16px; display: flex; justify-content: space-between; font-weight: 800;">
+        <span>Total:</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button class="btn-primary" style="width: 100%; margin-top: 16px;" id="checkoutBtn">
+        Place Order Inquiry
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: "Pro English Willow Cricket Bat", cat: "Cricket", price: 3499, icon: "🏏", desc: "Grade-A balanced willow bat with full-grain face and padded cover." },
+      { id: 2, name: "Leather Match Cricket Ball (Pack of 2)", cat: "Cricket", price: 899, icon: "🔴", desc: "4-piece alum-tanned leather ball for club & tournament matches." },
+      { id: 3, name: "Match-Grade Size 5 Football", cat: "Football", price: 1199, icon: "⚽", desc: "Thermally bonded PU panel football for turf and grass grounds." },
+      { id: 4, name: "Goalkeeper Grip Gloves", cat: "Football", price: 799, icon: "🧤", desc: "High-grip latex palm with wrist strap support." },
+      { id: 5, name: "Carbon Graphite Badminton Racquet", cat: "Badminton", price: 1899, icon: "🏸", desc: "Lightweight 84g isometric frame strung at 24 lbs tension." },
+      { id: 6, name: "Feather Shuttlecock Tube (12 Pcs)", cat: "Badminton", price: 1099, icon: "🪶", desc: "Tournament-grade duck feather shuttles with cork base." },
+      { id: 7, name: "Adjustable Skipping Rope & Resistance Bands", cat: "Fitness", price: 649, icon: "💪", desc: "Complete agility and warm-up kit for athletes." },
+      { id: 8, name: "Pro Team Sports Kit Bag", cat: "Fitness", price: 1499, icon: "🎒", desc: "Water-resistant duffle bag with separate shoe compartment." }
+    ];
+
+    let cart = [];
+    let currentCat = "all";
+
+    const grid = document.getElementById("productGrid");
+    const cartCount = document.getElementById("cartCount");
+    const cartModal = document.getElementById("cartModal");
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+
+    function renderProducts() {
+      const filtered = currentCat === "all" ? products : products.filter(p => p.cat === currentCat);
+      grid.innerHTML = filtered.map(p => `
+        <div class="product">
+          <div class="product-img">${p.icon}</div>
+          <div class="product-body">
+            <div class="cat-tag">${p.cat}</div>
+            <div class="product-title">${p.name}</div>
+            <div class="product-desc">${p.desc}</div>
+            <div class="product-foot">
+              <span class="price">₹${p.price.toLocaleString("en-IN")}</span>
+              <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.addToCart = (id) => {
+      const item = products.find(p => p.id === id);
+      if (item) {
+        cart.push(item);
+        cartCount.textContent = cart.length;
+      }
+    };
+
+    function renderCart() {
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<p style="color: var(--muted); padding: 12px 0;">Your cart is empty.</p>';
+        cartTotal.textContent = "₹0";
+        return;
+      }
+      cartItems.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <span>${item.name}</span>
+          <span>₹${item.price.toLocaleString("en-IN")}</span>
+        </div>
+      `).join("");
+      const total = cart.reduce((sum, i) => sum + i.price, 0);
+      cartTotal.textContent = "₹" + total.toLocaleString("en-IN");
+    }
+
+    document.querySelectorAll(".filter-btn[data-cat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn[data-cat]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      renderCart();
+      cartModal.classList.add("open");
+    });
+
+    document.getElementById("closeCartBtn").addEventListener("click", () => {
+      cartModal.classList.remove("open");
+    });
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (cart.length === 0) return alert("Please add at least one product first.");
+      alert("Thank you for your order inquiry with MM ENTERPRISE! Our team will contact you shortly.");
+      cart = [];
+      cartCount.textContent = "0";
+      cartModal.classList.remove("open");
+    });
+
+    renderProducts();
+  </script>
+</body>
+</html>
